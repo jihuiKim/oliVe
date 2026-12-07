@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,10 +23,34 @@
 .status.pending{background:#f8eee1;color:#967a58}
 @media(max-width:480px){.wrong-summary{grid-template-columns:repeat(3,1fr)}}
 
+
+.vocab-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.vocab-card h3{margin:5px 0;font-size:17px}
+.vocab-card p{font-size:12px;color:var(--muted);white-space:pre-wrap;margin:5px 0}
+.vocab-card .word-meta{font-size:11px;color:#9a858d}
+.calendar-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calendar-toolbar strong{color:#806c75}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-week{margin-bottom:5px;text-align:center;color:#9a858d;font-size:12px}
+.calendar-day{min-height:58px;border:1px solid #f0e8e5;border-radius:9px;background:#fffaf8;padding:5px;text-align:left;color:var(--ink);cursor:pointer;font-size:12px}
+.calendar-day.muted{opacity:.38}
+.calendar-day.today{border-color:#c18c9a;background:#fbf0f2}
+.calendar-day.selected{outline:2px solid #bd8795;background:#f7e9ed}
+.calendar-day .daynum{display:block}
+.calendar-day .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b77d8c;margin:3px 2px 0 0}
+.calendar-selected{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.calendar-items{display:grid;gap:7px;margin-top:8px}
+.calendar-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fbf6f4;border-radius:9px;padding:8px 10px;font-size:12px}
+.calendar-item label{display:flex;align-items:center;gap:7px;margin:0;color:var(--ink)}
+.calendar-item input{width:auto}
+.calendar-item.done span{text-decoration:line-through;color:#a69aa0}
+@media(max-width:480px){.calendar-day{min-height:44px;padding:3px;font-size:11px}.calendar-box{padding:9px}.calendar-grid{gap:3px}}
+
 </style>
 </head>
 <body>
-<header class="wrap"><div class="top"><div><div class="brand">My Study Diary</div><div class="tag">A LITTLE PROGRESS, EVERY DAY</div></div><nav><a href="#home">홈</a><a href="#notes">공부 노트</a><a href="#past">기출 정리</a><a href="#wrong">오답노트</a><a href="#write">기록하기</a></nav></div></header>
+<header class="wrap"><div class="top"><div><div class="brand">My Study Diary</div><div class="tag">A LITTLE PROGRESS, EVERY DAY</div></div><nav><a href="#home">홈</a><a href="#notes">공부 노트</a><a href="#past">기출 정리</a><a href="#wrong">오답노트</a><a href="#vocab">영단어장</a><a href="#calendar">공부 달력</a><a href="#write">기록하기</a></nav></div></header>
 <main class="wrap" id="home">
 <section class="hero"><small>MY QUIET STUDY CORNER</small><h1>오늘의 작은 공부가<br>내일의 나를 만듭니다.</h1><p>계리직·공무원 시험을 준비하며 배운 내용과 기출 분석, 오답을 차곡차곡 모으는 나만의 공부 일기장입니다.</p></section>
 <section class="stats"><div class="stat"><span>공부 노트</span><strong id="nc">0</strong></div><div class="stat"><span>기출 기록</span><strong id="pc">0</strong></div><div class="stat"><span>복습 완료</span><strong id="rc">0</strong></div></section>
@@ -53,6 +77,32 @@
   <div class="wrong-list" id="wronglist"></div>
   <div class="empty" id="we">아직 등록된 오답이 없습니다.</div>
 </section>
+
+<section id="vocab" style="margin-top:30px">
+  <div class="head"><h2>영단어장</h2><small>MY VOCABULARY ARCHIVE</small></div>
+  <p class="hint">공무원 영어 어휘를 뜻·어원·유의어·반의어·예문과 함께 정리하세요.</p>
+  <input id="vsearch" type="search" placeholder="단어 또는 뜻 검색" aria-label="영단어 검색" style="margin:8px 0 12px">
+  <div class="cards" id="vocablist"></div>
+  <div class="empty" id="ve">아직 등록된 단어가 없습니다. 오른쪽 입력창에서 첫 단어를 추가해 보세요.</div>
+</section>
+
+<section id="calendar" style="margin-top:30px">
+  <div class="head"><h2>월별 공부 달력</h2><small>MONTHLY STUDY PLANNER</small></div>
+  <div class="calendar-box">
+    <div class="calendar-toolbar">
+      <button class="action-btn" id="prevmonth" type="button">이전 달</button>
+      <strong id="calmonth"></strong>
+      <button class="action-btn" id="nextmonth" type="button">다음 달</button>
+    </div>
+    <div class="calendar-grid calendar-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="calendar-grid" id="caldays"></div>
+    <div class="calendar-selected">
+      <strong id="selecteddate"></strong>
+      <div id="calitems" class="calendar-items"></div>
+      <div class="hint" id="calempty">선택한 날짜의 공부 계획이 없습니다.</div>
+    </div>
+  </div>
+</section>
 </div><aside>
 <div class="sidebox"><h3>📚 나의 공부 아카이브</h3><small>완벽한 하루보다 꾸준한 기록을 목표로 합니다.<br>오늘 배운 한 가지를 남겨 보세요.</small></div>
 <div class="sidebox" id="write"><h3>✎ 공부 노트 추가</h3><form id="nf"><label>제목</label><input id="nt" required placeholder="예: HRN 스케줄링"><label>과목</label><select id="cat"><option>컴퓨터일반</option><option>우편·금융상식</option><option>영어 어휘</option><option>공부 일기</option></select><label>내용</label><textarea id="nb" required placeholder="핵심 개념, 암기할 내용"></textarea><button class="btn" id="nsave">노트 저장</button><button class="btn secondary" id="ncancel" type="button" hidden>수정 취소</button></form></div>
@@ -74,6 +124,28 @@
   <p class="hint">틀린 원인과 다시 풀 날짜를 함께 기록하면 복습 관리에 도움이 됩니다.</p>
 </div>
 
+
+<div class="sidebox" id="vocabwrite"><h3>✎ 영단어 추가</h3>
+  <form id="vf">
+    <label>영단어</label><input id="vword" required placeholder="예: contingent">
+    <label>뜻</label><input id="vmeaning" required placeholder="예: 조건부의, ~에 달려 있는">
+    <label>어원</label><textarea id="vroot" placeholder="어근과 단어 형성 과정을 기록하세요."></textarea>
+    <label>유의어</label><input id="vsyn" placeholder="예: dependent, conditional">
+    <label>반의어</label><input id="vant" placeholder="예: independent, unconditional">
+    <label>시험형 예문 및 해석</label><textarea id="vexample" placeholder="예문과 해석을 기록하세요."></textarea>
+    <button class="btn" id="vsave">단어 저장</button>
+    <button class="btn secondary" id="vcancel" type="button" hidden>수정 취소</button>
+  </form>
+</div>
+
+<div class="sidebox" id="calendarwrite"><h3>✎ 공부 계획 추가</h3>
+  <form id="cf">
+    <label>공부 날짜</label><input id="cdate" type="date" required>
+    <label>공부할 내용</label><input id="ctitle" required placeholder="예: 컴퓨터일반 - 페이지 테이블 복습">
+    <button class="btn" type="submit">일정 추가</button>
+  </form>
+  <p class="hint">달력에서 날짜를 선택한 뒤 계획을 추가할 수 있습니다. 완료한 일정은 체크해 주세요.</p>
+</div>
 <div class="sidebox"><h3>기록 백업</h3><small>기록은 현재 브라우저에 저장됩니다.<br>다른 기기와 자동 동기화되지는 않습니다.</small><br><button class="btn" id="backup" type="button">내 기록 백업하기 (JSON)</button></div>
 </aside></div></main><footer>My Study Diary · 오늘도 한 걸음, 차근차근 ✿</footer>
 <script>
@@ -93,7 +165,7 @@ $('pastlist').onclick=e=>{let eb=e.target.closest('[data-past-edit]'),db=e.targe
 $('ncancel').onclick=resetNoteForm;$('pcancel').onclick=resetPastForm;
 $('filters').onclick=e=>{let b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));rn()};
 $('pastlist').onchange=e=>{if(e.target.dataset.i!==undefined){ps[+e.target.dataset.i].done=e.target.checked;savePast();rp()}};
-$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({notes:ns,past:ps,wrongAnswers:ws},null,2)],{type:'application/json'}));a.href=u;a.download='my-study-diary-backup.json';a.click();URL.revokeObjectURL(u)};
+$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({notes:ns,past:ps,wrongAnswers:ws,vocabulary:vs,calendar:cs},null,2)],{type:'application/json'}));a.href=u;a.download='my-study-diary-backup.json';a.click();URL.revokeObjectURL(u)};
 
 const W='msd_wrong_v1';
 let ws=JSON.parse(localStorage.getItem(W)||'[]'),wf='전체',editWrong=-1;
@@ -142,5 +214,83 @@ $('wronglist').onchange=e=>{
 };
 $('wrongfilters').onclick=e=>{const b=e.target.closest('[data-wf]');if(!b)return;wf=b.dataset.wf;document.querySelectorAll('#wrongfilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderWrong()};
 
-rn();rp();renderWrong();
+
+// 영단어장: 뜻·어원·유의어·반의어·예문 저장
+const V='msd_vocab_v1';
+let vs=JSON.parse(localStorage.getItem(V)||'[]'),editVocab=-1;
+function saveVocab(){localStorage.setItem(V,JSON.stringify(vs))}
+function resetVocabForm(){editVocab=-1;$('vf').reset();$('vsave').textContent='단어 저장';$('vcancel').hidden=true}
+function renderVocab(){
+  const list=$('vocablist'),q=$('vsearch').value.trim().toLowerCase();list.innerHTML='';
+  const arr=vs.map((x,i)=>({...x,_i:i})).filter(x=>[x.word,x.meaning,x.root,x.syn,x.ant,x.example].join(' ').toLowerCase().includes(q));
+  arr.forEach(x=>{
+    const d=document.createElement('article');d.className='vocab-card';
+    d.innerHTML=`<span class="pill mint">영어 어휘</span><h3>${esc(x.word)}</h3><b>${esc(x.meaning)}</b>
+      ${x.root?`<p><b>어원</b><br>${esc(x.root)}</p>`:''}
+      ${x.syn?`<p><b>유의어</b> · ${esc(x.syn)}</p>`:''}
+      ${x.ant?`<p><b>반의어</b> · ${esc(x.ant)}</p>`:''}
+      ${x.example?`<p><b>시험형 예문</b><br>${esc(x.example)}</p>`:''}
+      <div class="actions"><button class="action-btn edit" data-vedit="${x._i}">수정</button><button class="action-btn delete" data-vdelete="${x._i}">삭제</button></div>`;
+    list.append(d);
+  });
+  $('ve').style.display=arr.length?'none':'block';
+}
+$('vf').onsubmit=e=>{
+  e.preventDefault();
+  const item={word:$('vword').value.trim(),meaning:$('vmeaning').value.trim(),root:$('vroot').value.trim(),syn:$('vsyn').value.trim(),ant:$('vant').value.trim(),example:$('vexample').value.trim()};
+  if(editVocab>=0)vs[editVocab]=item;else vs.unshift(item);
+  saveVocab();resetVocabForm();renderVocab();
+};
+$('vcancel').onclick=resetVocabForm;
+$('vsearch').oninput=renderVocab;
+$('vocablist').onclick=e=>{
+  const eb=e.target.closest('[data-vedit]'),db=e.target.closest('[data-vdelete]');
+  if(eb){editVocab=+eb.dataset.vedit;const x=vs[editVocab];$('vword').value=x.word;$('vmeaning').value=x.meaning;$('vroot').value=x.root||'';$('vsyn').value=x.syn||'';$('vant').value=x.ant||'';$('vexample').value=x.example||'';$('vsave').textContent='변경 내용 저장';$('vcancel').hidden=false;$('vocabwrite').scrollIntoView({behavior:'smooth',block:'center'});$('vword').focus()}
+  else if(db){const i=+db.dataset.vdelete;if(confirm('이 단어를 삭제할까요?')){vs.splice(i,1);saveVocab();if(editVocab===i)resetVocabForm();renderVocab()}}
+};
+
+// 월별 공부 달력: 날짜별 계획과 완료 상태 저장
+const C='msd_calendar_v1';
+let cs=JSON.parse(localStorage.getItem(C)||'[]');
+let calView=new Date();calView.setDate(1);
+let calSelected=new Date().toISOString().slice(0,10);
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function saveCalendar(){localStorage.setItem(C,JSON.stringify(cs))}
+function renderCalendar(){
+  const y=calView.getFullYear(),m=calView.getMonth();
+  $('calmonth').textContent=`${y}년 ${m+1}월`;
+  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
+  const today=dateKey(new Date()),grid=$('caldays');grid.innerHTML='';
+  for(let i=0;i<first;i++){const blank=document.createElement('div');grid.append(blank)}
+  for(let day=1;day<=last;day++){
+    const key=dateKey(new Date(y,m,day)),b=document.createElement('button');b.type='button';b.className='calendar-day';
+    if(key===today)b.classList.add('today');if(key===calSelected)b.classList.add('selected');
+    const count=cs.filter(x=>x.date===key).length;
+    b.innerHTML=`<span class="daynum">${day}</span>${count?'<span class="dot"></span>'.repeat(Math.min(count,4)):''}`;
+    b.dataset.date=key;grid.append(b);
+  }
+  $('selecteddate').textContent=`${calSelected} 공부 계획`;
+  const items=$('calitems');items.innerHTML='';
+  const selected=cs.map((x,i)=>({...x,_i:i})).filter(x=>x.date===calSelected);
+  selected.forEach(x=>{
+    const d=document.createElement('div');d.className='calendar-item'+(x.done?' done':'');
+    d.innerHTML=`<label><input type="checkbox" data-cdone="${x._i}" ${x.done?'checked':''}><span>${esc(x.title)}</span></label><button class="action-btn delete" type="button" data-cdelete="${x._i}">삭제</button>`;
+    items.append(d);
+  });
+  $('calempty').style.display=selected.length?'none':'block';
+  $('cdate').value=calSelected;
+}
+$('prevmonth').onclick=()=>{calView.setMonth(calView.getMonth()-1);renderCalendar()};
+$('nextmonth').onclick=()=>{calView.setMonth(calView.getMonth()+1);renderCalendar()};
+$('caldays').onclick=e=>{const b=e.target.closest('[data-date]');if(!b)return;calSelected=b.dataset.date;const [y,m]=calSelected.split('-').map(Number);calView=new Date(y,m-1,1);renderCalendar()};
+$('cf').onsubmit=e=>{
+  e.preventDefault();cs.push({date:$('cdate').value,title:$('ctitle').value.trim(),done:false});
+  calSelected=$('cdate').value;const [y,m]=calSelected.split('-').map(Number);calView=new Date(y,m-1,1);
+  saveCalendar();$('ctitle').value='';renderCalendar();
+};
+$('calitems').onchange=e=>{if(e.target.dataset.cdone!==undefined){cs[+e.target.dataset.cdone].done=e.target.checked;saveCalendar();renderCalendar()}};
+$('calitems').onclick=e=>{const b=e.target.closest('[data-cdelete]');if(!b)return;const i=+b.dataset.cdelete;if(confirm('이 공부 계획을 삭제할까요?')){cs.splice(i,1);saveCalendar();renderCalendar()}};
+
+
+rn();rp();renderWrong();renderVocab();renderCalendar();
 </script></body></html>
