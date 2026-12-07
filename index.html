@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,20 +8,72 @@
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans KR",system-ui;line-height:1.7}.wrap{max-width:1100px;margin:auto;padding:0 22px}header{padding:25px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font:28px Georgia;color:#765b65}.tag{font-size:11px;letter-spacing:1.5px;color:var(--muted)}nav{display:flex;gap:18px;font-size:14px}a{color:inherit;text-decoration:none}.hero{padding:42px;border-radius:26px;background:linear-gradient(115deg,#f8e8e7,#f8eddf 55%,#e9e8f3);margin:12px 0 25px}.hero h1{font:500 clamp(30px,5vw,44px)/1.3 Georgia,serif;color:#66515b;margin:10px 0}.hero p{color:#776c73}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}.stat,.card,.sidebox{background:white;border:1px solid var(--line);border-radius:17px;padding:17px}.stat span,.meta,small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;color:#886a76}.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px}.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:13px}.head h2{font-size:20px;margin:0}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.filter,.btn{border:1px solid var(--line);border-radius:22px;padding:7px 12px;background:#fff;color:#786d74;font-size:12px;cursor:pointer}.filter.active,.btn{background:#bd8795;color:white;border-color:#bd8795}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{margin-bottom:0}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:var(--rose);font-size:11px}.pill.lav{background:var(--lav)}.pill.mint{background:var(--mint)}.pill.peach{background:var(--peach)}.card h3{font-size:16px;margin:10px 0 5px}.card p{font-size:13px;color:var(--muted);white-space:pre-wrap}.sidebox{margin-bottom:13px}.sidebox h3{font-size:15px;margin:0 0 10px}label{display:block;font-size:12px;margin:9px 0 4px;color:#80757c}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fffaf8;font:13px inherit;color:var(--ink)}textarea{min-height:70px}table{border-collapse:collapse;width:100%;background:white;border-radius:15px;overflow:hidden;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#faf3f1;color:#806c75}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:15px}.hint{font-size:11px;color:var(--muted)}.empty{display:none;padding:15px;color:var(--muted)}footer{text-align:center;padding:25px;color:#aaa0a5;font-size:12px;margin-top:35px;border-top:1px solid var(--line)}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.action-btn{border:1px solid #e8dce0;border-radius:16px;padding:5px 10px;background:#fff;color:#806c75;font-size:11px;cursor:pointer}.action-btn.edit{background:#f5e8ed;border-color:#edd9e0}.action-btn.delete{background:#fff5f3;border-color:#f0ded9;color:#a66f70}.action-btn:hover{filter:brightness(.97)}.row-actions{white-space:nowrap}.row-actions .action-btn{margin:2px}.btn.secondary{background:#fff;color:#806c75;border-color:var(--line);margin-left:5px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:0 14px}.hero{padding:28px 22px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}}
+
+.wrong-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.wrong-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px}
+.wrong-stat b{display:block;font-size:19px;color:#886a76}
+.wrong-list{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.wrong-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}
+.wrong-card h3{margin:7px 0;font-size:15px}
+.wrong-card p{font-size:13px;color:var(--muted);white-space:pre-wrap;margin:5px 0}
+.wrong-meta{font-size:11px;color:var(--muted)}
+.subject-stats{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.subject-chip{background:#f7eef0;border:1px solid #eedfe3;border-radius:20px;padding:6px 10px;font-size:11px;color:#806c75}
+.status{display:inline-block;border-radius:20px;padding:3px 8px;background:#e7efe8;color:#68806d;font-size:11px}
+.status.pending{background:#f8eee1;color:#967a58}
+@media(max-width:480px){.wrong-summary{grid-template-columns:repeat(3,1fr)}}
+
 </style>
 </head>
 <body>
-<header class="wrap"><div class="top"><div><div class="brand">My Study Diary</div><div class="tag">A LITTLE PROGRESS, EVERY DAY</div></div><nav><a href="#home">홈</a><a href="#notes">공부 노트</a><a href="#past">기출 정리</a><a href="#write">기록하기</a></nav></div></header>
+<header class="wrap"><div class="top"><div><div class="brand">My Study Diary</div><div class="tag">A LITTLE PROGRESS, EVERY DAY</div></div><nav><a href="#home">홈</a><a href="#notes">공부 노트</a><a href="#past">기출 정리</a><a href="#wrong">오답노트</a><a href="#write">기록하기</a></nav></div></header>
 <main class="wrap" id="home">
 <section class="hero"><small>MY QUIET STUDY CORNER</small><h1>오늘의 작은 공부가<br>내일의 나를 만듭니다.</h1><p>계리직·공무원 시험을 준비하며 배운 내용과 기출 분석, 오답을 차곡차곡 모으는 나만의 공부 일기장입니다.</p></section>
 <section class="stats"><div class="stat"><span>공부 노트</span><strong id="nc">0</strong></div><div class="stat"><span>기출 기록</span><strong id="pc">0</strong></div><div class="stat"><span>복습 완료</span><strong id="rc">0</strong></div></section>
 <div class="layout"><div>
 <section id="notes"><div class="head"><h2>공부 노트</h2><small>CONCEPT ARCHIVE</small></div><div class="filters" id="filters"><button class="filter active" data-f="전체">전체</button><button class="filter" data-f="컴퓨터일반">컴퓨터일반</button><button class="filter" data-f="우편·금융상식">우편·금융상식</button><button class="filter" data-f="영어 어휘">영어 어휘</button><button class="filter" data-f="공부 일기">공부 일기</button></div><div class="cards" id="noteslist"><article class="card"><span class="pill">컴퓨터일반</span><h3>CPU와 시스템 버스</h3><p>CPU·주기억장치·입출력장치 사이의 데이터 이동을 정리해 보세요.</p><small>시작 노트 · 예시</small></article><article class="card"><span class="pill lav">컴퓨터일반</span><h3>페이지 테이블</h3><p>페이지 번호와 오프셋, 주소 변환 과정을 정리해 보세요.</p><small>시작 노트 · 예시</small></article></div><div class="empty" id="ne">해당 카테고리의 노트가 없습니다.</div></section>
 <section id="past" style="margin-top:30px"><div class="head"><h2>기출문제 정리</h2><small>PAST QUESTION LOG</small></div><div class="tablewrap"><table><thead><tr><th>연도·시험</th><th>과목</th><th>주제 / 메모</th><th>복습</th><th>관리</th></tr></thead><tbody id="pastlist"><tr><td colspan="5">아직 기출 기록이 없습니다.</td></tr></tbody></table></div></section>
+
+<section id="wrong" style="margin-top:30px">
+  <div class="head"><h2>오답노트 · 복습 관리</h2><small>REVIEW &amp; RETRY ARCHIVE</small></div>
+  <div class="wrong-summary">
+    <div class="wrong-stat"><small>전체 오답</small><b id="wc">0</b></div>
+    <div class="wrong-stat"><small>다시 풀기 대기</small><b id="wrc">0</b></div>
+    <div class="wrong-stat"><small>복습 완료</small><b id="wdc">0</b></div>
+  </div>
+  <h3 style="font-size:14px;margin:12px 0 5px">과목별 오답 통계</h3>
+  <div class="subject-stats" id="wrongstats"><span class="subject-chip">아직 오답 기록이 없습니다.</span></div>
+  <div class="filters" id="wrongfilters">
+    <button class="filter active" data-wf="전체">전체</button>
+    <button class="filter" data-wf="컴퓨터일반">컴퓨터일반</button>
+    <button class="filter" data-wf="우편·금융상식">우편·금융상식</button>
+    <button class="filter" data-wf="영어">영어</button>
+    <button class="filter" data-wf="기타">기타</button>
+  </div>
+  <div class="wrong-list" id="wronglist"></div>
+  <div class="empty" id="we">아직 등록된 오답이 없습니다.</div>
+</section>
 </div><aside>
 <div class="sidebox"><h3>📚 나의 공부 아카이브</h3><small>완벽한 하루보다 꾸준한 기록을 목표로 합니다.<br>오늘 배운 한 가지를 남겨 보세요.</small></div>
 <div class="sidebox" id="write"><h3>✎ 공부 노트 추가</h3><form id="nf"><label>제목</label><input id="nt" required placeholder="예: HRN 스케줄링"><label>과목</label><select id="cat"><option>컴퓨터일반</option><option>우편·금융상식</option><option>영어 어휘</option><option>공부 일기</option></select><label>내용</label><textarea id="nb" required placeholder="핵심 개념, 암기할 내용"></textarea><button class="btn" id="nsave">노트 저장</button><button class="btn secondary" id="ncancel" type="button" hidden>수정 취소</button></form></div>
 <div class="sidebox"><h3>✎ 기출문제 기록</h3><form id="pf"><label>연도·시험</label><input id="yr" required placeholder="예: 2021 국가직"><label>과목</label><select id="sub"><option>컴퓨터일반</option><option>우편·금융상식</option><option>영어</option><option>기타 공무원 기출</option></select><label>주제 / 문제 번호</label><input id="topic" required placeholder="예: 연쇄식 통합"><label>정답·해설 / 오답 메모</label><textarea id="memo"></textarea><button class="btn" id="psave">기출 기록 추가</button><button class="btn secondary" id="pcancel" type="button" hidden>수정 취소</button></form><p class="hint">기출 여부가 확인된 문제만 시험명·연도·출처와 함께 기록하세요.</p></div>
+
+<div class="sidebox" id="wrongwrite">
+  <h3>✎ 오답노트 추가</h3>
+  <form id="wf">
+    <label>시험·연도 (선택)</label><input id="wexam" placeholder="예: 2021 국가직">
+    <label>과목</label><select id="wsub"><option>컴퓨터일반</option><option>우편·금융상식</option><option>영어</option><option>기타</option></select>
+    <label>문제 / 주제</label><input id="wquestion" required placeholder="예: HRN 우선순위 계산">
+    <label>정답 및 핵심 해설</label><textarea id="wanswer" placeholder="정답과 올바른 풀이를 기록하세요."></textarea>
+    <label>틀린 원인</label><textarea id="wcause" placeholder="개념 부족, 계산 실수, 문제 해석 오류 등"></textarea>
+    <label>다시 풀 날짜</label><input id="wdate" type="date">
+    <label><input id="wretry" type="checkbox" style="width:auto;margin-right:6px">다시 풀기 필요</label>
+    <button class="btn" id="wsave">오답 저장</button>
+    <button class="btn secondary" id="wcancel" type="button" hidden>수정 취소</button>
+  </form>
+  <p class="hint">틀린 원인과 다시 풀 날짜를 함께 기록하면 복습 관리에 도움이 됩니다.</p>
+</div>
+
 <div class="sidebox"><h3>기록 백업</h3><small>기록은 현재 브라우저에 저장됩니다.<br>다른 기기와 자동 동기화되지는 않습니다.</small><br><button class="btn" id="backup" type="button">내 기록 백업하기 (JSON)</button></div>
 </aside></div></main><footer>My Study Diary · 오늘도 한 걸음, 차근차근 ✿</footer>
 <script>
@@ -41,6 +93,54 @@ $('pastlist').onclick=e=>{let eb=e.target.closest('[data-past-edit]'),db=e.targe
 $('ncancel').onclick=resetNoteForm;$('pcancel').onclick=resetPastForm;
 $('filters').onclick=e=>{let b=e.target.closest('[data-f]');if(!b)return;f=b.dataset.f;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));rn()};
 $('pastlist').onchange=e=>{if(e.target.dataset.i!==undefined){ps[+e.target.dataset.i].done=e.target.checked;savePast();rp()}};
-$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({notes:ns,past:ps},null,2)],{type:'application/json'}));a.href=u;a.download='my-study-diary-backup.json';a.click();URL.revokeObjectURL(u)};
-rn();rp();
+$('backup').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({notes:ns,past:ps,wrongAnswers:ws},null,2)],{type:'application/json'}));a.href=u;a.download='my-study-diary-backup.json';a.click();URL.revokeObjectURL(u)};
+
+const W='msd_wrong_v1';
+let ws=JSON.parse(localStorage.getItem(W)||'[]'),wf='전체',editWrong=-1;
+function saveWrong(){localStorage.setItem(W,JSON.stringify(ws))}
+function resetWrongForm(){editWrong=-1;$('wf').reset();$('wsave').textContent='오답 저장';$('wcancel').hidden=true}
+function renderWrong(){
+  const list=$('wronglist');list.innerHTML='';
+  const arr=ws.map((x,i)=>({...x,_i:i})).filter(x=>wf==='전체'||x.sub===wf);
+  arr.forEach(x=>{
+    const d=document.createElement('article');d.className='wrong-card';
+    d.innerHTML=`<span class="pill ${colors[x.sub]||'lav'}">${esc(x.sub)}</span>
+      <span class="status ${x.done?'':'pending'}">${x.done?'복습 완료':'복습 대기'}</span>
+      <h3>${esc(x.question)}</h3>
+      <div class="wrong-meta">${esc(x.exam||'시험 미기록')} · 다시 풀 날짜: ${esc(x.reviewDate||'미정')}</div>
+      ${x.answer?`<p><b>정답·해설</b><br>${esc(x.answer)}</p>`:''}
+      ${x.cause?`<p><b>틀린 원인</b><br>${esc(x.cause)}</p>`:''}
+      <p><label style="display:inline-flex;align-items:center;gap:6px;margin:5px 0"><input type="checkbox" data-wdone="${x._i}" ${x.done?'checked':''} style="width:auto"> 복습 완료</label>
+      <label style="display:inline-flex;align-items:center;gap:6px;margin:5px 0 5px 12px"><input type="checkbox" data-wretry="${x._i}" ${x.retry?'checked':''} style="width:auto"> 다시 풀기 필요</label></p>
+      <div class="actions"><button class="action-btn edit" data-wedit="${x._i}">수정</button><button class="action-btn delete" data-wdelete="${x._i}">삭제</button></div>`;
+    list.append(d);
+  });
+  $('we').style.display=arr.length?'none':'block';
+  $('wc').textContent=ws.length;
+  $('wrc').textContent=ws.filter(x=>x.retry&&!x.done).length;
+  $('wdc').textContent=ws.filter(x=>x.done).length;
+  const counts={};ws.forEach(x=>counts[x.sub]=(counts[x.sub]||0)+1);
+  const stats=$('wrongstats');stats.innerHTML='';
+  if(!Object.keys(counts).length)stats.innerHTML='<span class="subject-chip">아직 오답 기록이 없습니다.</span>';
+  else Object.entries(counts).forEach(([s,n])=>{const chip=document.createElement('span');chip.className='subject-chip';chip.textContent=`${s} ${n}개`;stats.append(chip)});
+}
+$('wf').onsubmit=e=>{
+  e.preventDefault();
+  const item={exam:$('wexam').value.trim(),sub:$('wsub').value,question:$('wquestion').value.trim(),answer:$('wanswer').value.trim(),cause:$('wcause').value.trim(),reviewDate:$('wdate').value,retry:$('wretry').checked,done:editWrong>=0?ws[editWrong].done:false};
+  if(editWrong>=0)ws[editWrong]=item;else ws.unshift(item);
+  saveWrong();resetWrongForm();renderWrong();
+};
+$('wcancel').onclick=resetWrongForm;
+$('wronglist').onclick=e=>{
+  const eb=e.target.closest('[data-wedit]'),db=e.target.closest('[data-wdelete]');
+  if(eb){editWrong=+eb.dataset.wedit;const x=ws[editWrong];$('wexam').value=x.exam||'';$('wsub').value=x.sub;$('wquestion').value=x.question;$('wanswer').value=x.answer||'';$('wcause').value=x.cause||'';$('wdate').value=x.reviewDate||'';$('wretry').checked=!!x.retry;$('wsave').textContent='변경 내용 저장';$('wcancel').hidden=false;$('wrongwrite').scrollIntoView({behavior:'smooth',block:'center'});$('wquestion').focus()}
+  else if(db){const i=+db.dataset.wdelete;if(confirm('이 오답 기록을 삭제할까요? 삭제한 기록은 복구할 수 없습니다.')){ws.splice(i,1);saveWrong();if(editWrong===i)resetWrongForm();renderWrong()}}
+};
+$('wronglist').onchange=e=>{
+  if(e.target.dataset.wdone!==undefined){ws[+e.target.dataset.wdone].done=e.target.checked;saveWrong();renderWrong()}
+  if(e.target.dataset.wretry!==undefined){ws[+e.target.dataset.wretry].retry=e.target.checked;saveWrong();renderWrong()}
+};
+$('wrongfilters').onclick=e=>{const b=e.target.closest('[data-wf]');if(!b)return;wf=b.dataset.wf;document.querySelectorAll('#wrongfilters .filter').forEach(x=>x.classList.toggle('active',x===b));renderWrong()};
+
+rn();rp();renderWrong();
 </script></body></html>
