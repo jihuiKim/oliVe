@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -99,12 +99,17 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{out
 .hero p{color:#75636a;text-shadow:0 1px 4px rgba(255,255,255,.55)}
 @media(max-width:760px){.hero{min-height:300px;background-position:center center}}
 
+/* 2026-12: 게시글 카드를 한 줄에 하나씩 표시하고 긴 문장/기호로 인한 가로 넘침 방지 */
+.cards{grid-template-columns:minmax(0,1fr)!important}
+.layout>*,.cards>*{min-width:0}
+.card{max-width:100%;min-width:0}
+.card p{overflow-wrap:anywhere;word-break:break-word}
 </style>
 </head>
 <body>
 <header class="wrap"><div class="top"><div><div class="brand">My Study Diary</div><div class="tag">A LITTLE PROGRESS, EVERY DAY</div></div><nav><a href="#home">홈</a><a href="#notes">공부 노트</a><a href="#past">기출 정리</a><a href="#wrong">오답노트</a><a href="#vocab">영단어장</a><a href="#calendar">공부 달력</a><a href="#timer">공부 시간</a><a href="#analysis">학습 통계</a><a href="#write">기록하기</a></nav></div></header>
 <main class="wrap" id="home">
-<section class="hero"><small>MY QUIET STUDY CORNER</small><h1>오늘의 작은 노력이<br>내일의 나를 만듭니다.</h1><p>계리직·공무원 시험을 준비하며 배운 내용과 기출 분석, 오답을 차곡차곡 모으는 나만의 공부 일기장입니다.</p></section>
+<section class="hero"><small>MY QUIET STUDY CORNER</small><h1>오늘의 작은 공부가<br>내일의 나를 만듭니다.</h1><p>계리직·공무원 시험을 준비하며 배운 내용과 기출 분석, 오답을 차곡차곡 모으는 나만의 공부 일기장입니다.</p></section>
 <div class="quickbar" aria-label="빠른 이동">
 <a href="#write">✎ 노트 추가</a><a href="#past">기출 기록</a><a href="#wrongwrite">오답 등록</a><a href="#vocabwrite">영단어 추가</a><a href="#timer">공부 시작</a><button type="button" id="printpage">인쇄 / PDF 저장</button>
 </div>
